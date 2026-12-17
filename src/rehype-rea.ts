@@ -90,9 +90,6 @@ export function rehypeRea(opciones: { soloSeccion?: number } = {}) {
         if (m) {
           n.children = [h("span", "num", [{ type: "text", value: String(num) }]), { type: "text", value: m[2] }];
         }
-        if (num === 6) {
-          n.children.push(h("span", "tag", [{ type: "text", value: "Imprimible" }]));
-        }
         actual = h("section", `s-${num}`, [n]);
         secciones.push(actual);
         continue;
