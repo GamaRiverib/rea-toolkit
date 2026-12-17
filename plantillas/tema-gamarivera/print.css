@@ -5,16 +5,53 @@
    oscuras con contraste AA (>= 4.5:1).
    ========================================================================== */
 
+/* Inter estática (no variable): Chrome incrusta TrueType en vez de Type 3, que pdf.js y Zenodo muestran mal */
 @font-face {
   font-family: "Inter";
-  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("./fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
 }
 @font-face {
   font-family: "Inter";
-  src: url("./fonts/inter-latin-wght-italic.woff2") format("woff2");
-  font-weight: 100 900;
+  src: url("./fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-700-italic.woff2") format("woff2");
+  font-weight: 700;
   font-style: italic;
 }
 @font-face {
@@ -242,7 +279,7 @@ h2 .num {
 h3 {
   break-after: avoid;
   margin: 7mm 0 2.5mm;
-  font: 750 12.5pt/1.3 "Inter", sans-serif;
+  font: 700 12.5pt/1.3 "Inter", sans-serif;
   color: var(--ink);
 }
 h3::before {
