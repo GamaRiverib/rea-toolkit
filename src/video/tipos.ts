@@ -33,7 +33,7 @@ export interface ConfigVideo {
     velocidad: number;
     estilo: string;
     elevenlabs?: { modelo: string };
-    gemini?: { modelo: string; voz: string };
+    gemini?: { modelo: string; voz: string; estilo?: string; temperatura?: number };
   };
 }
 

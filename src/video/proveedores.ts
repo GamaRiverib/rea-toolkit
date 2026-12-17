@@ -63,15 +63,18 @@ export class ElevenLabs implements ProveedorVoz {
   }
 }
 
-/** Gemini-TTS no devuelve marcas de tiempo: se estiman (o se alinean después con Whisper). */
+/**
+ * Gemini-TTS (misma petición que AI Studio): voz predefinida (Kore, Puck…) o voz clonada (voice_…),
+ * más un estilo en lenguaje natural. No devuelve marcas de tiempo: se estiman.
+ */
 export class GeminiTts implements ProveedorVoz {
   nombre = "gemini";
   private clave = process.env.GEMINI_API_KEY ?? "";
-  constructor(private modelo: string, private voz: string, private estilo: string) {
+  constructor(private modelo: string, private voz: string, private estilo: string, private temperatura = 1) {
     if (!this.clave) throw new Error("Define GEMINI_API_KEY en el archivo .env.");
   }
   firma() {
-    return `gemini:${this.modelo}:${this.voz}:${this.estilo}`;
+    return `gemini:${this.modelo}:${this.voz}:${this.temperatura}:${this.estilo}`;
   }
   async sintetizar(texto: string, _ctx: object, base: string): Promise<AudioEscena> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${this.modelo}:generateContent`;
@@ -79,22 +82,31 @@ export class GeminiTts implements ProveedorVoz {
       method: "POST",
       headers: { "x-goog-api-key": this.clave, "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: texto, speech_metadata: { style: this.estilo } }] }],
+        contents: [{ role: "user", parts: [{ text: texto, speechMetadata: { style: this.estilo } }] }],
         generationConfig: {
+          temperature: this.temperatura,
           responseModalities: ["AUDIO"],
-          responseFormat: { audio: { mimeType: "AUDIO_L16", sampleRate: 24000 } },
           speechConfig: { voiceConfig: { voice: this.voz } },
         },
       }),
     });
     if (!r.ok) throw new Error(`Gemini HTTP ${r.status}: ${await r.text()}`);
-    const d = (await r.json()) as { candidates?: { content?: { parts?: { inlineData?: { data?: string } }[] } }[] };
-    const b64 = d.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-    if (!b64) throw new Error("Gemini no devolvió audio.");
-    const pcm = `${base}.pcm`;
-    await writeFile(pcm, Buffer.from(b64, "base64"));
+    type Parte = { inlineData?: { data?: string; mimeType?: string } };
+    const d = (await r.json()) as { candidates?: { content?: { parts?: Parte[] } }[] };
+    const partes = (d.candidates?.[0]?.content?.parts ?? []).filter((p) => p.inlineData?.data);
+    if (!partes.length) throw new Error(`Gemini no devolvió audio: ${JSON.stringify(d).slice(0, 300)}`);
+    const mime = partes[0].inlineData!.mimeType ?? "audio/L16;rate=24000";
+    const datos = Buffer.concat(partes.map((p) => Buffer.from(p.inlineData!.data!, "base64")));
     const wav = `${base}.wav`;
-    await aWav(pcm, wav, { tasa: 24000 });
+    if (/wav/i.test(mime)) {
+      await writeFile(`${base}.src.wav`, datos);
+      await aWav(`${base}.src.wav`, wav);
+    } else {
+      // PCM 16 bits mono; la tasa viene en el mimeType (p. ej. "audio/L16;codec=pcm;rate=24000").
+      const tasa = Number(/rate=(\d+)/.exec(mime)?.[1] ?? 24000);
+      await writeFile(`${base}.pcm`, datos);
+      await aWav(`${base}.pcm`, wav, { tasa });
+    }
     const duracion = await duracionWav(wav);
     return { wav, duracion, marcas: "estimadas", caracteres: marcasEstimadas(texto, duracion) };
   }
@@ -108,7 +120,7 @@ export function crearProveedor(nombre: string, cfg: ConfigVideo): ProveedorVoz {
     case "elevenlabs":
       return new ElevenLabs(v.elevenlabs?.modelo ?? "eleven_multilingual_v2", v.velocidad);
     case "gemini":
-      return new GeminiTts(v.gemini?.modelo ?? "gemini-3.8-flash-tts", v.gemini?.voz ?? "Kore", v.estilo);
+      return new GeminiTts(v.gemini?.modelo ?? "gemini-3.8-flash-tts", v.gemini?.voz ?? "Kore", v.gemini?.estilo ?? v.estilo, v.gemini?.temperatura ?? 1);
     default:
       throw new Error(`Proveedor desconocido: ${nombre} (usa borrador, elevenlabs o gemini)`);
   }
