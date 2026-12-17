@@ -12,7 +12,7 @@
   --ok: #000;
 }
 @page {
-  margin: 15mm 15mm 16mm;
+  margin: 20mm 16mm 20mm;
   @top-left {
     color: #000;
   }
@@ -27,7 +27,8 @@ blockquote { background: #fff; border-left-color: #000; border: 0.3mm dashed #00
 pre { background: #fff; color: #000; border: 0.3mm solid #000; }
 code { background: #fff; border: 0.2mm solid #999; }
 /* Tarjetas recortables: bordes punteados */
-table.recortable td { border: 0.5mm dashed #000; padding: 4mm; height: 30mm; }
+.tarjetas, .tarjeta { border-color: #000 !important; background: #fff !important; }
+.tarjeta-num { color: #000 !important; border-color: #000 !important; }
 .ruta { background: #fff !important; border-color: #000 !important; }
 .ruta .etiqueta { background: #fff !important; color: #000 !important; border: 0.3mm solid #000; }
 .no-bn { display: none !important; }

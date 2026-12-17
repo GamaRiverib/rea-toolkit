@@ -393,3 +393,33 @@ section.s-8 li p { margin: 0; }
   color: var(--ink-soft);
 }
 .colofon h2 { break-before: auto; }
+
+/* ---------- Tarjetas recortables (sección 6) ---------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 4mm 0 6mm;
+}
+.bloque-tarjetas { break-before: page; break-after: page; }
+.tarjeta {
+  break-inside: avoid;
+  min-height: 52mm;
+  padding: 4mm 4mm 5mm;
+  border: 0.4mm dashed var(--ink-mute);
+  margin: 0 -0.4mm -0.4mm 0;
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+.tarjeta-num {
+  display: inline-block;
+  margin-bottom: 3mm;
+  padding: 0.6mm 2mm;
+  border: 0.3mm solid var(--ink-mute);
+  border-radius: 1mm;
+  font: 600 7pt "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.tarjeta-cuerpo > strong:first-child { display: block; margin-bottom: 2mm; font-size: 10.5pt; }
+.tarjeta-cuerpo > p { margin: 0; }

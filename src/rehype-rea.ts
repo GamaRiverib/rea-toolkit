@@ -106,7 +106,18 @@ export function rehypeRea(opciones: { soloSeccion?: number } = {}) {
       if ((s.properties.className as string[]).includes("s-6")) {
         for (const c of s.children) {
           if (esElemento(c, "table") && /tarjeta\s*1/i.test(texto(c).slice(0, 200))) {
-            c.properties = { ...c.properties, className: ["recortable"] };
+            const i = s.children.indexOf(c);
+            const bloque = aTarjetas(c);
+            // El título "Tarjetas recortables…" viaja con la rejilla para no quedar huérfano.
+            let j = i - 1;
+            while (j >= 0 && s.children[j].type === "text") j--;
+            const previo = s.children[j];
+            if (j >= 0 && esElemento(previo) && /tarjetas\s+recortables/i.test(texto(previo))) {
+              bloque.children.unshift(previo);
+              s.children.splice(j, i - j + 1, bloque);
+            } else {
+              s.children[i] = bloque;
+            }
           }
         }
       }
@@ -117,4 +128,47 @@ export function rehypeRea(opciones: { soloSeccion?: number } = {}) {
       : secciones;
     tree.children = (opciones.soloSeccion ? seleccion : [...antes, ...seleccion]) as RootContent[];
   };
+}
+
+/**
+ * Tabla de tarjetas recortables → rejilla de tarjetas.
+ * Las filas que solo dicen "Tarjeta N" son etiquetas de la fila siguiente;
+ * cada etiqueta queda dentro de su tarjeta para que nada quede fuera del recorte.
+ */
+function aTarjetas(tabla: Element): Element {
+  const filas: Element[] = [];
+  const recorrer = (n: Element) => {
+    for (const h of n.children) {
+      if (!esElemento(h)) continue;
+      if (h.tagName === "tr") filas.push(h);
+      else recorrer(h);
+    }
+  };
+  recorrer(tabla);
+  const celdas = (tr: Element) => tr.children.filter((c): c is Element => esElemento(c, "td") || esElemento(c, "th"));
+  const esEtiqueta = (tr: Element) => celdas(tr).every((c) => /^\s*tarjeta\s*\d+\s*$/i.test(texto(c)));
+
+  const tarjetas: Element[] = [];
+  let etiquetas: string[] = [];
+  for (const tr of filas) {
+    if (esEtiqueta(tr)) {
+      etiquetas = celdas(tr).map((c) => texto(c).trim());
+      continue;
+    }
+    celdas(tr).forEach((c, k) => {
+      const contenido = c.children.filter((h) => !(esElemento(h, "br")));
+      tarjetas.push({
+        type: "element",
+        tagName: "div",
+        properties: { className: ["tarjeta"] },
+        children: [
+          { type: "element", tagName: "span", properties: { className: ["tarjeta-num"] }, children: [{ type: "text", value: etiquetas[k] ?? "" }] },
+          { type: "element", tagName: "div", properties: { className: ["tarjeta-cuerpo"] }, children: contenido },
+        ],
+      });
+    });
+    etiquetas = [];
+  }
+  const rejilla: Element = { type: "element", tagName: "div", properties: { className: ["tarjetas"] }, children: tarjetas };
+  return { type: "element", tagName: "div", properties: { className: ["bloque-tarjetas"] }, children: [rejilla] };
 }
