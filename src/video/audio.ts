@@ -3,6 +3,7 @@
  *
  *   npm run audio -- --repo ../rea-bajo-el-cofre-de-la-ia --video 01 --proveedor borrador
  *   npm run audio -- --repo ../rea-bajo-el-cofre-de-la-ia --video 01 --proveedor elevenlabs
+ *   npm run audio -- --repo ../rea-bajo-el-cofre-de-la-ia --video 01 --proveedor gemini --voz Puck
  *
  * Cada escena se sintetiza por separado y se guarda en caché por hash de
  * (texto + contexto vecino + voz). Cambiar una frase solo regenera esa escena.
@@ -27,6 +28,8 @@ async function main() {
       repo: { type: "string", default: "." },
       video: { type: "string" },
       proveedor: { type: "string", default: "borrador" },
+      // Prueba otra voz sin editar archivos: nombre de Gemini (Kore, Puck…) o Voice ID de ElevenLabs.
+      voz: { type: "string" },
     },
   });
   const raizToolkit = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -39,6 +42,10 @@ async function main() {
   const elegidos = values.video ? archivos.filter((f) => f.includes(values.video!)) : archivos;
   if (!elegidos.length) throw new Error(`No hay guiones que coincidan con "${values.video}" en ${dirVideos}`);
 
+  if (values.voz) {
+    if (values.proveedor === "gemini") cfg.voz.gemini = { ...cfg.voz.gemini, voz: values.voz } as typeof cfg.voz.gemini;
+    if (values.proveedor === "elevenlabs") process.env.ELEVENLABS_VOICE_ID = values.voz;
+  }
   const prov = crearProveedor(values.proveedor!, cfg);
   const cache = path.join(dirVideos, ".cache", "tts");
   await mkdir(cache, { recursive: true });
@@ -66,7 +73,7 @@ async function main() {
       audios.push(a);
     }
 
-    const salida = path.join(dirVideos, "dist", `${guion.video_id}-${prov.nombre}`);
+    const salida = path.join(dirVideos, "dist", `${guion.video_id}-${prov.nombre}${values.voz ? "-" + values.voz.replace(/[^\w-]/g, "") : ""}`);
     await mkdir(salida, { recursive: true });
     const tmp = await mkdtemp(path.join(tmpdir(), "rea-audio-"));
     const pausa = cfg.formato.pausa_entre_escenas_ms / 1000;
