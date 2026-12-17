@@ -82,7 +82,7 @@ export class GeminiTts implements ProveedorVoz {
       method: "POST",
       headers: { "x-goog-api-key": this.clave, "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: texto, speechMetadata: { style: this.estilo } }] }],
+        contents: [{ role: "user", parts: [{ text: `## Transcript:\n${texto}`, speechMetadata: { style: this.estilo } }] }],
         generationConfig: {
           temperature: this.temperatura,
           responseModalities: ["AUDIO"],
