@@ -6,7 +6,8 @@
   "scripts": {
     "pdf": "tsx src/build.ts",
     "typecheck": "tsc --noEmit",
-    "audio": "tsx src/video/audio.ts"
+    "audio": "tsx src/video/audio.ts",
+    "voces": "tsx src/video/voces.ts"
   },
   "keywords": [],
   "author": "",

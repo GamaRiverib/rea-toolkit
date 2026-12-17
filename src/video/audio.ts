@@ -131,5 +131,5 @@ async function main() {
 
 main().catch((e) => {
   console.error(e instanceof Error ? e.message : e);
-  process.exit(1);
+  process.exitCode = 1; // sin process.exit: en Windows corta handles abiertos y Node aborta (libuv)
 });
