@@ -1,0 +1,395 @@
+/* ==========================================================================
+   Plantilla de impresión REA · identidad gamarivera.dev
+   Tokens tomados de gamarivera_dev/src/styles.css (abyss, electric, violet,
+   fog, mist, surface, wire). Para texto sobre papel blanco se usan variantes
+   oscuras con contraste AA (>= 4.5:1).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/inter-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+}
+
+:root {
+  /* Marca (gamarivera.dev) */
+  --abyss: #0b0f19;
+  --surface: #0d1321;
+  --lift: #141b2d;
+  --wire: #1e2a42;
+  --fog: #f3f4f6;
+  --mist: #9ca3af;
+  --electric: #00e5ff;
+  --violet: #6366f1;
+
+  /* Derivados para papel */
+  --ink: #0b0f19;
+  --ink-soft: #374151;
+  --ink-mute: #6b7280;
+  --electric-ink: #0e7490;   /* cian legible sobre blanco */
+  --violet-ink: #4f46e5;     /* violeta legible sobre blanco */
+  --electric-wash: #ecfeff;
+  --violet-wash: #eef2ff;
+  --rule: #e5e7eb;
+  --paper: #ffffff;
+  --alert: #be123c;
+  --ok: #15803d;
+}
+
+/* ---------- Página ---------- */
+@page {
+  size: letter;
+  margin: 22mm 18mm 20mm 18mm;
+
+  @top-left {
+    content: "";
+    font: 600 7.5pt "JetBrains Mono", monospace;
+    color: var(--ink-mute);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  @top-right {
+    content: "";
+    font: 600 7.5pt "JetBrains Mono", monospace;
+    color: var(--electric-ink);
+  }
+  @bottom-left {
+    content: "CC BY-SA 4.0 · gamarivera.dev";
+    font: 400 7.5pt "JetBrains Mono", monospace;
+    color: var(--ink-mute);
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 700 8pt "JetBrains Mono", monospace;
+    color: var(--ink);
+  }
+}
+
+@page portada {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  hyphens: auto;
+}
+
+body { margin: 0; }
+
+
+/* ---------- Portada ---------- */
+.portada {
+  page: portada;
+  position: relative;
+  width: 215.9mm;
+  height: 279.4mm;
+  box-sizing: border-box;
+  padding: 22mm 20mm 18mm;
+  background: var(--abyss);
+  color: var(--fog);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  break-after: page;
+}
+.portada::before {
+  /* cuadrícula de fondo, igual que el hero del sitio */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 12mm 12mm;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 110%, rgba(99, 102, 241, 0.35), transparent 70%);
+}
+.portada > * { position: relative; z-index: 1; }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font: 700 15pt/1 "Inter", sans-serif;
+  color: var(--fog);
+}
+.logo .caja {
+  margin: 0 0.03em;
+  padding: 0.05em 0.12em;
+  border-radius: 0.05em;
+  background: var(--electric);
+  color: var(--abyss);
+}
+.logo .cursor { margin-left: 0.05em; color: var(--electric); }
+
+.portada .eyebrow {
+  margin-top: 38mm;
+  font: 700 9pt "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--electric);
+}
+.portada .serie {
+  margin: 4mm 0 0;
+  font: 800 16pt/1.2 "Inter", sans-serif;
+  color: var(--mist);
+}
+.portada h1 {
+  margin: 8mm 0 0;
+  max-width: 165mm;
+  font: 900 34pt/1.05 "Inter", sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.portada .subtitulo {
+  margin-top: 6mm;
+  max-width: 150mm;
+  font: 400 12pt/1.5 "Inter", sans-serif;
+  color: var(--mist);
+}
+.portada .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+  margin-top: 10mm;
+}
+.portada .chip {
+  padding: 1.6mm 3.2mm;
+  border: 0.3mm solid var(--wire);
+  border-radius: 1mm;
+  background: rgba(20, 27, 45, 0.85);
+  font: 500 8.5pt "JetBrains Mono", monospace;
+  color: var(--fog);
+}
+.portada .chip.acento { border-color: var(--electric); color: var(--electric); }
+.portada .pie {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6mm;
+  align-items: end;
+  padding-top: 6mm;
+  border-top: 0.3mm solid var(--wire);
+  font: 400 8.5pt/1.6 "JetBrains Mono", monospace;
+  color: var(--mist);
+}
+.portada .pie strong { color: var(--fog); font-weight: 700; }
+.portada .pie .doi { color: var(--electric); }
+.portada .cc {
+  display: inline-block;
+  padding: 1.5mm 2.5mm;
+  border: 0.3mm solid var(--mist);
+  border-radius: 1mm;
+  font: 700 8.5pt "JetBrains Mono", monospace;
+  color: var(--fog);
+}
+
+/* ---------- Cuerpo ---------- */
+main { counter-reset: figura; }
+
+h2 {
+  break-before: page;
+  break-after: avoid;
+  margin: 0 0 5mm;
+  padding: 0 0 2.5mm;
+  border-bottom: 0.4mm solid var(--ink);
+  font: 800 17pt/1.2 "Inter", sans-serif;
+  color: var(--ink);
+}
+section.s-1 h2, section.s-2 h2 { break-before: auto; }
+h2 .num {
+  display: inline-block;
+  min-width: 9mm;
+  margin-right: 2mm;
+  padding: 0.6mm 1.8mm;
+  border-radius: 0.8mm;
+  background: var(--electric);
+  color: var(--abyss);
+  font: 700 12pt "JetBrains Mono", monospace;
+  text-align: center;
+  vertical-align: 0.15em;
+}
+h3 {
+  break-after: avoid;
+  margin: 7mm 0 2.5mm;
+  font: 750 12.5pt/1.3 "Inter", sans-serif;
+  color: var(--ink);
+}
+h3::before {
+  content: "";
+  display: inline-block;
+  width: 1.2mm;
+  height: 0.85em;
+  margin-right: 2.2mm;
+  background: var(--electric-ink);
+  vertical-align: -0.08em;
+}
+h4 {
+  break-after: avoid;
+  margin: 5mm 0 1.5mm;
+  font: 700 10.5pt/1.35 "Inter", sans-serif;
+  color: var(--violet-ink);
+}
+h5 {
+  break-after: avoid;
+  margin: 4mm 0 1mm;
+  font: 700 9.5pt "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+p { margin: 0 0 2.6mm; orphans: 3; widows: 3; }
+strong { font-weight: 700; }
+em { color: var(--ink-soft); }
+a { color: var(--electric-ink); text-decoration: underline; text-decoration-thickness: 0.2mm; text-underline-offset: 0.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.2mm; }
+li::marker { color: var(--electric-ink); font-weight: 700; }
+
+code {
+  padding: 0.2mm 1mm;
+  border-radius: 0.6mm;
+  background: #f3f4f6;
+  font: 400 0.88em "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+
+pre {
+  break-inside: avoid;
+  margin: 3mm 0 4mm;
+  padding: 4mm;
+  border-radius: 1.5mm;
+  background: var(--abyss);
+  color: var(--fog);
+  font: 400 7.2pt/1.35 "JetBrains Mono", monospace;
+  white-space: pre;
+  overflow: hidden;
+}
+pre code { padding: 0; background: none; color: inherit; font: inherit; }
+
+blockquote {
+  break-inside: avoid;
+  margin: 3mm 0 4mm;
+  padding: 3mm 4mm;
+  border-left: 1.2mm solid var(--electric-ink);
+  border-radius: 0 1.2mm 1.2mm 0;
+  background: var(--electric-wash);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- Tablas ---------- */
+table {
+  width: 100%;
+  margin: 3mm 0 5mm;
+  border-collapse: collapse;
+  font-size: 9pt;
+  line-height: 1.45;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  padding: 2mm 2.5mm;
+  background: var(--abyss);
+  color: var(--fog);
+  font: 700 8pt "JetBrains Mono", monospace;
+  letter-spacing: 0.03em;
+  text-align: left;
+  vertical-align: bottom;
+}
+th strong { font-weight: 700; }
+td {
+  padding: 2mm 2.5mm;
+  border-bottom: 0.25mm solid var(--rule);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) td { background: #f9fafb; }
+
+/* Ficha catalográfica: tabla de 2 columnas */
+section.s-1 table td:first-child { width: 34mm; color: var(--ink-soft); }
+
+/* Mito vs. Realidad */
+section.s-5 table td:first-child { width: 42%; background: #fff1f2; color: var(--alert); font-weight: 600; }
+section.s-5 table td:last-child { background: #f0fdf4; }
+section.s-5 th:first-child { background: var(--alert); }
+section.s-5 th:last-child { background: var(--ok); }
+
+/* ---------- Doble ruta ---------- */
+.ruta {
+  break-inside: auto;
+  margin: 4mm 0 5mm;
+  padding: 4mm 5mm 2mm;
+  border: 0.35mm solid var(--rule);
+  border-radius: 2mm;
+}
+.ruta > h3 { margin-top: 0; }
+.ruta > h3::before { display: none; }
+.ruta .etiqueta {
+  display: inline-block;
+  margin-bottom: 2mm;
+  padding: 0.8mm 2.4mm;
+  border-radius: 0.8mm;
+  font: 700 7.5pt "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ruta.exploracion { border-color: #a5f3fc; background: linear-gradient(180deg, var(--electric-wash), #fff 30mm); }
+.ruta.exploracion .etiqueta { background: var(--electric); color: var(--abyss); }
+.ruta.laboratorio { border-color: #c7d2fe; background: linear-gradient(180deg, var(--violet-wash), #fff 30mm); }
+.ruta.laboratorio .etiqueta { background: var(--violet); color: #fff; }
+
+/* ---------- Actividad (sección 6) ---------- */
+section.s-6 { }
+section.s-6 > h2 .tag {
+  float: right;
+  margin-top: 1.5mm;
+  padding: 0.8mm 2.4mm;
+  border: 0.3mm solid var(--ink);
+  border-radius: 0.8mm;
+  font: 700 7.5pt "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Comprobación y fuentes ---------- */
+section.s-8 { font-size: 9pt; }
+section.s-8 li { margin-bottom: 1.6mm; }
+section.s-8 li p { margin: 0; }
+
+/* ---------- Colofón ---------- */
+.colofon {
+  break-before: page;
+  font-size: 9pt;
+  color: var(--ink-soft);
+}
+.colofon h2 { break-before: auto; }

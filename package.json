@@ -1,0 +1,47 @@
+{
+  "name": "rea-toolkit",
+  "version": "0.1.0",
+  "description": "Herramientas para producir REA: Markdown a PDF con estilo gamarivera.dev",
+  "scripts": {
+    "pdf": "tsx src/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "oer",
+    "rea",
+    "markdown",
+    "pdf",
+    "paged-media"
+  ],
+  "author": "José Gamaliel Rivera Ibarra (gamarivera.dev)",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "playwright-core": "^1.66.0",
+    "rehype-raw": "^7.0.0",
+    "rehype-slug": "^6.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GamaRiverib/rea-toolkit"
+  }
+}

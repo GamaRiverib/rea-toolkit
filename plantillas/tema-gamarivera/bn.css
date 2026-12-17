@@ -1,0 +1,33 @@
+/* Variante blanco y negro para fotocopiar (solo la sección 6).
+   Se carga DESPUÉS de print.css: quita fondos, usa tinta mínima. */
+:root {
+  --electric: #000;
+  --electric-ink: #000;
+  --violet: #000;
+  --violet-ink: #000;
+  --electric-wash: #fff;
+  --violet-wash: #fff;
+  --abyss: #000;
+  --alert: #000;
+  --ok: #000;
+}
+@page {
+  margin: 15mm 15mm 16mm;
+  @top-left {
+    color: #000;
+  }
+  @top-right { content: "Nombre del equipo: ____________________"; color: #000; font-weight: 400; }
+}
+h2 { break-before: auto; border-bottom-width: 0.6mm; }
+h2 .num { background: #fff; color: #000; border: 0.4mm solid #000; }
+th { background: #fff; color: #000; border-bottom: 0.5mm solid #000; }
+td { border: 0.3mm solid #000; }
+tbody tr:nth-child(even) td { background: #fff; }
+blockquote { background: #fff; border-left-color: #000; border: 0.3mm dashed #000; border-left-width: 1.2mm; }
+pre { background: #fff; color: #000; border: 0.3mm solid #000; }
+code { background: #fff; border: 0.2mm solid #999; }
+/* Tarjetas recortables: bordes punteados */
+table.recortable td { border: 0.5mm dashed #000; padding: 4mm; height: 30mm; }
+.ruta { background: #fff !important; border-color: #000 !important; }
+.ruta .etiqueta { background: #fff !important; color: #000 !important; border: 0.3mm solid #000; }
+.no-bn { display: none !important; }
