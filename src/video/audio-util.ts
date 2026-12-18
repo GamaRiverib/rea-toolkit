@@ -46,10 +46,27 @@ export async function duracionWav(ruta: string): Promise<number> {
 }
 
 /** Une WAVs en orden con pausas fijas y normaliza a la sonoridad indicada. */
-export async function concatenar(wavs: string[], pausa: number, lufs: number, salida: string, tmp: string) {
-  const sil = `${tmp}/pausa.wav`;
-  await silencio(pausa, sil);
-  const lista = wavs.flatMap((w, i) => (i < wavs.length - 1 ? [w, sil] : [w]));
+/**
+ * Une los audios con un silencio distinto en cada hueco: pausas[i] va después de wavs[i]
+ * (la última posición es la cola). `entrada` es el silencio antes del primero. Todo en segundos.
+ */
+export async function concatenar(wavs: string[], pausas: number[], lufs: number, salida: string, tmp: string, entrada = 0) {
+  const silencios = new Map<number, string>();
+  const sil = async (s: number) => {
+    const k = Math.round(s * 1000);
+    if (!silencios.has(k)) {
+      const ruta = `${tmp}/sil-${k}.wav`;
+      await silencio(k / 1000, ruta);
+      silencios.set(k, ruta);
+    }
+    return silencios.get(k)!;
+  };
+  const lista: string[] = [];
+  if (entrada > 0) lista.push(await sil(entrada));
+  for (let i = 0; i < wavs.length; i++) {
+    lista.push(wavs[i]);
+    if ((pausas[i] ?? 0) > 0) lista.push(await sil(pausas[i]));
+  }
   const listaTxt = `${tmp}/lista.txt`;
   await writeFile(listaTxt, lista.map((w) => `file '${w.replace(/'/g, "'\\''")}'`).join("\n"), "utf8");
   const unido = `${tmp}/unido.wav`;

@@ -14,6 +14,8 @@ export interface Escena {
   audio_texto: string;
   texto_en_pantalla?: { principal?: string; secundario?: string };
   sfx?: Sfx[];
+  /** Silencio después de esta escena (ms); reemplaza a formato.pausa_entre_escenas_ms. Da tiempo a que se dibuje algo. */
+  pausa_despues_ms?: number;
   coreografia_visual?: { momento: string; elementos_svg_html?: string; animacion_css?: string }[];
 }
 
@@ -23,6 +25,10 @@ export interface GuionVideo {
   titulo: string;
   duracion_objetivo_seg?: number;
   hook_frame_0?: string;
+  /** Silencio antes de la primera escena (ms), p. ej. la entrada del video. */
+  entrada_ms?: number;
+  /** Silencio después de la última escena (ms), p. ej. el sello de cierre. */
+  cola_ms?: number;
   escenas: Escena[];
 }
 

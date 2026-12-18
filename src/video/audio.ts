@@ -76,15 +76,19 @@ async function main() {
     const salida = path.join(dirVideos, "dist", `${guion.video_id}-${prov.nombre}${values.voz ? "-" + values.voz.replace(/[^\w-]/g, "") : ""}`);
     await mkdir(salida, { recursive: true });
     const tmp = await mkdtemp(path.join(tmpdir(), "rea-audio-"));
-    const pausa = cfg.formato.pausa_entre_escenas_ms / 1000;
+    const n = guion.escenas.length;
+    const pausas = guion.escenas.map((e, i) =>
+      i < n - 1 ? (e.pausa_despues_ms ?? cfg.formato.pausa_entre_escenas_ms) / 1000 : (guion.cola_ms ?? e.pausa_despues_ms ?? 0) / 1000,
+    );
+    const entrada = (guion.entrada_ms ?? 0) / 1000;
     const master = path.join(salida, "master.wav");
     try {
-      await concatenar(audios.map((a) => a.wav), pausa, cfg.formato.loudness_lufs, master, tmp);
+      await concatenar(audios.map((a) => a.wav), pausas, cfg.formato.loudness_lufs, master, tmp, entrada);
     } finally {
       await rm(tmp, { recursive: true, force: true });
     }
 
-    let t = 0;
+    let t = entrada;
     const escenas: EscenaTimeline[] = guion.escenas.map((e, i) => {
       const a = audios[i];
       const inicio = t;
@@ -94,7 +98,7 @@ async function main() {
         if (k < 0) console.warn(`  ! ${e.id}: no encontré "${s.en_palabra}" en la narración; SFX al inicio de la escena`);
         return { efecto: s.efecto, volumen: s.volumen ?? 0.5, en_palabra: s.en_palabra, encontrada: k >= 0, t: k >= 0 ? palabras[k].inicio : inicio };
       });
-      t += a.duracion + (i < guion.escenas.length - 1 ? pausa : 0);
+      t += a.duracion + pausas[i];
       return {
         id: e.id,
         inicio,
@@ -122,6 +126,8 @@ async function main() {
       escenas,
     };
     await writeFile(path.join(salida, "timeline.json"), JSON.stringify(timeline, null, 2), "utf8");
+    // Para animaciones que se abren con file:// (sin fetch): <script src="timeline.js"> expone window.VOZ_TIMELINE.
+    await writeFile(path.join(salida, "timeline.js"), `window.VOZ_TIMELINE = ${JSON.stringify(timeline)};\n`, "utf8");
     await copyFile(path.join(dirVideos, archivo), path.join(salida, "guion.yaml"));
     const objetivo = guion.duracion_objetivo_seg;
     console.log(`  = ${duracion.toFixed(1)} s${objetivo ? ` (objetivo ${objetivo} s)` : ""} · marcas ${timeline.marcas}`);
